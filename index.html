@@ -36,6 +36,16 @@
     <div class="steps">
 
 <script>
+  document.addEventListener('DOMContentLoaded', function () {
+    var card = document.querySelectorAll('.card')[2];
+    if (!card) return;
+    var p = document.createElement('p');
+    p.innerHTML = 'Deployed QAgentEscrow (QMS testnet 19480): <a href="https://testnet.qmsscan.io/address/0x679ced784C064f5A52e0981181b9E65017C65a31"><code>0x679ced784C064f5A52e0981181b9E65017C65a31</code></a>';
+    card.appendChild(p);
+  });
+</script>
+
+<script>
   // Wallet helper: connect and switch/add QMS testnet (chain 19480 = 0x4c18)
   window.qagentConnect = async function () {
     if (!window.ethereum) { alert('No EVM wallet found. Install MetaMask first.'); return; }
