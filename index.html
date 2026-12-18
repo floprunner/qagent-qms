@@ -34,6 +34,33 @@
   <div class="card">
     <h2>Try the flow (local simulation)</h2>
     <div class="steps">
+
+<script>
+  // Wallet helper: connect and switch/add QMS testnet (chain 19480 = 0x4c18)
+  window.qagentConnect = async function () {
+    if (!window.ethereum) { alert('No EVM wallet found. Install MetaMask first.'); return; }
+    const accounts = await window.ethereum.request({ method: 'eth_requestAccounts' });
+    try {
+      await window.ethereum.request({ method: 'wallet_switchEthereumChain', params: [{ chainId: '0x4c18' }] });
+    } catch (e) {
+      await window.ethereum.request({ method: 'wallet_addEthereumChain', params: [{
+        chainId: '0x4c18', chainName: 'QMS Testnet',
+        nativeCurrency: { name: 'QMS', symbol: 'QMS', decimals: 18 },
+        rpcUrls: ['https://rpc.testnet.qms.finance'],
+        blockExplorerUrls: ['https://testnet.qmsscan.io']
+      }] });
+    }
+    const el = document.getElementById('wallet-status');
+    if (el) el.textContent = 'Connected: ' + accounts[0] + ' on QMS testnet (19480)';
+  };
+  document.addEventListener('DOMContentLoaded', function () {
+    var card = document.querySelectorAll('.card')[2];
+    if (!card) return;
+    var p = document.createElement('p');
+    p.innerHTML = '<button onclick="qagentConnect()">Connect wallet / switch to QMS testnet</button> <span id="wallet-status"></span>';
+    card.appendChild(p);
+  });
+</script>
       <span class="step" id="s1">1 · Fund escrow</span>
       <span class="step" id="s2">2 · Agent submits</span>
       <span class="step" id="s3">3 · Release &amp; rate</span>
