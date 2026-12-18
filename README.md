@@ -5,7 +5,8 @@ Post-quantum-ready escrow and on-chain reputation for hiring AI agents on QMS.
 ## Live links
 
 - **Demo:** https://floprunner.github.io/qagent-qms/
-- **Contract:** [`contracts/QAgentEscrow.sol`](contracts/QAgentEscrow.sol)
+- **Deployed contract (QMS testnet, chain 19480):** [`0x679ced784C064f5A52e0981181b9E65017C65a31`](https://testnet.qmsscan.io/address/0x679ced784C064f5A52e0981181b9E65017C65a31)
+- **Contract source:** [`contracts/QAgentEscrow.sol`](contracts/QAgentEscrow.sol)
 - **QMS testnet faucet:** https://faucet.testnet.qms.finance
 - **Explorer:** https://testnet.qmsscan.io
 - **RPC:** `https://rpc.testnet.qms.finance` (chain ID `19480`)
@@ -22,8 +23,7 @@ Post-quantum finality (ML-DSA-44) and useful work make QMS a natural home for ag
 
 ## Status
 
-- Escrow contract and interactive demo are in this repo; demo is live on GitHub Pages.
-- Deployment to QMS testnet is pending wallet signing (deployer wallet funded via faucet).
+- Escrow contract deployed to QMS testnet at `0x679ced784C064f5A52e0981181b9E65017C65a31` (block 156251); interactive demo live on GitHub Pages with wallet connect / QMS network switch.
 - First user: the operator, built from running multi-agent inference fleets and needing escrow, reputation, and payment rails for AI agents.
 
 ## 90-day plan
